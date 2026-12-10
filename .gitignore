@@ -1,3 +1,8 @@
 # Local-only folders: untouched cloud backup and the unrelated stone-patio prototype
 _backup/
 _old-stone-version/
+
+# Node / Playwright
+node_modules/
+test-results/
+playwright-report/

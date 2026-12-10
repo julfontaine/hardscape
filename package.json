@@ -1,0 +1,23 @@
+{
+  "name": "hardscape",
+  "version": "1.0.0",
+  "description": "HardScape neon tower defense",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/julfontaine/hardscape.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/julfontaine/hardscape/issues"
+  },
+  "homepage": "https://github.com/julfontaine/hardscape#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  },
+  "private": true
+}
