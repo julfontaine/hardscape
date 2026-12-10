@@ -64,6 +64,9 @@ input[type=range]{width:100%;accent-color:var(--glow);height:28px}
 .small{font-size:13px;color:var(--mute);margin:6px 0 0}
 .keys{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center}
 .keys button{min-width:96px;min-height:38px;font-size:14px}.keys button.wait{background:#ff3df2;color:#16030a;border-color:#ff3df2}
+.bye{position:fixed;inset:0;z-index:200;background:radial-gradient(ellipse at 50% 45%,#0b1a30 0,#03060c 70%);display:grid;place-items:center;text-align:center;padding:20px}.bye[hidden]{display:none}
+.bye h2{margin:0 0 8px;font:700 clamp(24px,3.4vw,40px) "Chakra Petch",sans-serif;color:var(--glow);text-shadow:0 0 18px #19e3ff88}.bye p{color:var(--mute);margin:0 0 20px}.bye button{min-height:50px;padding:10px 30px;font:600 18px "Chakra Petch",sans-serif}
+button.quit{background:#2a0f1a;border-color:#ff2a6d88;color:#ffb3c8}button.quit:hover{background:#3d1424}
 .mact{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
 .danger{background:#3a0f1c;border-color:#ff2a6d}.danger.arm{background:#ff2a6d;color:#16030a}
 .gear{min-height:36px;padding:4px 10px;font-size:15px}
@@ -306,7 +309,8 @@ button,.tw,.ico{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 .inGo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2vw,20px);padding:14px 30px;background:transparent;color:#19e3ff;border:1px solid #19e3ff;box-shadow:0 0 24px #19e3ff55,inset 0 0 18px #19e3ff33;letter-spacing:.2em;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 40px #19e3ff99,inset 0 0 24px #19e3ff55}}
 .intro.play .inGo{display:none}
-.inSkip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));background:#0b1220aa;font-size:14px;min-height:40px}
+.inSkip{position:absolute;left:50%;top:calc(50% + clamp(40px,9vw,130px) + clamp(48px,6vh,80px));transform:translateX(-50%);background:#0b1220cc;color:#19e3ff;border:1px solid #19e3ff88;font:600 clamp(17px,1.8vw,22px) "Chakra Petch",sans-serif;letter-spacing:.12em;min-height:52px;min-width:200px;padding:12px 34px;border-radius:12px;box-shadow:0 0 18px #19e3ff33;z-index:3}
+.inSkip:hover{background:#0f2a44;box-shadow:0 0 24px #19e3ff66}
 
 .dTip{position:fixed;z-index:90;width:min(320px,calc(100% - 16px));background:#08101cf5;border:1px solid #2b5a85;border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px #000c;font-size:13.5px;line-height:1.45;pointer-events:none;color:var(--ink)}
 .dTip[hidden]{display:none}.dTip b{display:block;font:600 16px "Chakra Petch",sans-serif;color:var(--glow);margin-bottom:2px}.dTip small{display:block;color:var(--mute);margin-top:4px;font-size:12px}
@@ -349,6 +353,7 @@ button,.tw,.ico{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 </head>
 <body>
 <div class="dTip" id="dTip" hidden role="tooltip"></div>
+<div class="bye" id="bye" hidden><div><h2 id="byeT"></h2><p id="byeS"></p><button class="pri" id="byeB"></button></div></div>
 <div id="intro" class="intro">
   <canvas id="inCv"></canvas>
   <div class="inStage"><div class="cam" id="cam"><div class="logo"><span class="lyr" style="--i:1" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:2" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:3" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:4" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:5" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:6" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:7" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:8" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:9" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:10" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:11" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:12" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:13" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:14" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:15" aria-hidden="true">HARDSCAPE</span><span class="lyr" style="--i:16" aria-hidden="true">HARDSCAPE</span><span class="face">HARDSCAPE</span><span class="shine" id="inShine" aria-hidden="true">HARDSCAPE</span></div></div></div>
@@ -359,7 +364,7 @@ button,.tw,.ico{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 </div>
 <div class="title" id="title" hidden><div class="tiBox">
   <h1 class="tiLogo">HARDSCAPE</h1><p class="tiTag" id="tiTag"></p>
-  <div class="tiMain" id="tiMain"><button class="pri" id="tiPlay"></button><button id="tiOpt"></button></div>
+  <div class="tiMain" id="tiMain"><button class="pri" id="tiPlay"></button><button id="tiOpt"></button><button id="tiQuit" class="quit"></button></div>
   <div id="tiSlotsW" hidden><h2 class="tiH" id="tiSlotT"></h2><div class="slots" id="slots"></div><button class="tiBack" id="tiBack1"></button></div>
   <div id="tiOptW" hidden><div class="mbox optbox" id="tiOptHost"></div><button class="tiBack" id="tiBack2"></button></div>
 </div></div>
@@ -419,7 +424,7 @@ button,.tw,.ico{touch-action:manipulation;-webkit-tap-highlight-color:transparen
 <p class="note" id="note"></p>
 <div class="menu" id="menu" hidden role="dialog" aria-modal="true" aria-labelledby="mT"><div class="mbox">
   <h2 id="mT"></h2>
-  <div class="mact"><button class="pri" id="mResume"></button><button id="mRestart"></button><button id="mHub"></button><button id="mTitle"></button></div>
+  <div class="mact"><button class="pri" id="mResume"></button><button id="mRestart"></button><button id="mHub"></button><button id="mTitle"></button><button id="mQuit" class="quit"></button></div>
   <div id="opts">
   <h3 id="mAudio"></h3>
   <div class="mrow"><label for="vMaster" id="lMaster"></label><input type="range" id="vMaster" min="0" max="100"><output id="oMaster"></output></div>
@@ -646,7 +651,7 @@ en:{
  sk:{lu_dmg:'Focused Pulse',lu_rate:'Fast Cycle',lu_rng:'Wide Scan',sp_dmg:'Hot Plasma',sp_zone:'Blast Radius',sp_cost:'Cheap Shells',gi_slow:'Deep Freeze',gi_time:'Lasting Frost',gi_rng:'Cold Field',ro_psn:'Payload',ro_dur:'Persistence',ra_dmg:'Lens',ra_rate:'Cooling',or_dmg:'High Voltage',or_chain:'Ricochet',au_pow:'Gain',au_rng:'Wide Field',g_gold:'Crypto Cache',g_life:'Backup',g_loot:'Data Mining'},
  f:{dmg:v=>'+'+pc(v)+'% damage',rate:v=>'+'+pc(v)+'% fire rate',range:v=>'+'+pc(v)+'% range',zone:v=>'+'+pc(v)+'% area',cost:v=>'-'+pc(v)+'% cost',slow:v=>'+'+pc(v)+'% slow',slowT:v=>'+'+v.toFixed(1)+' s freeze',psn:v=>'+'+pc(v)+'% poison',psnT:v=>'+'+v.toFixed(1)+' s poison',chain:v=>'+'+v+' target'+(v>1?'s':''),aura:v=>'+'+pc(v)+'% aura',gold:v=>'+'+v+' starting credits',lives:v=>'+'+v+' starting lives',loot:v=>'+'+pc(v)+'% credits per virus'},
  grove:'System',tagline:'Defend the Core against viruses, from the motherboard all the way to root access.',gold:'credits',lives:'lives',wave:'wave',
- launch:n=>'Start wave '+n,inWave:'Wave in progress…',over:'Game over',talTitle:'Talents',tabMaps:'Levels',inGo:'▶ INITIALIZE',inSkip:'Skip ⏭',rot:'Turn your phone sideways to play',rotB:'⛶ Full screen',ti:{play:'Start a game',opt:'Options',slots:'Choose a save',slot:n=>'Save '+n,empty:'Empty slot',newG:'New game',cont:'Continue',rename:'Rename',del:'Delete',delArm:'Click again to delete',back:'Back',prog:(w,n,p)=>w+'/'+n+' levels cleared · '+p+' talent pts',home:'Main menu'},inTag:'DEFEND THE CORE',bossDown:'BOSS PURGED',resumeG:n=>'▶ Resume game (level '+n+')',ex:{res:'Resists',weak:'Weak to',noslow:'Immune to slow',armor:a=>'Armor '+a,newT:'New tower on this level',best:'Best towers on this level',strong:'Strong against:',weakV:'Weak against:',hint:'Hover or tap an icon for details',enemies:'Viruses on this level'},tabTal:'Talents',tabOpt:'Options',lvInfo:(p,w)=>(p>2?'Three entry points':p>1?'Two entry points':'One entry point')+' · '+w+' waves · boss on the last wave',
+ launch:n=>'Start wave '+n,inWave:'Wave in progress…',over:'Game over',talTitle:'Talents',tabMaps:'Levels',inGo:'▶ INITIALIZE',inSkip:'Skip ⏭',quit:'✕ Quit game',bye:'Thanks for playing HardScape',byeS:'The game is closed. Your progress is saved.',byeB:'↻ Restart the game',rot:'Turn your phone sideways to play',rotB:'⛶ Full screen',ti:{play:'Start a game',opt:'Options',slots:'Choose a save',slot:n=>'Save '+n,empty:'Empty slot',newG:'New game',cont:'Continue',rename:'Rename',del:'Delete',delArm:'Click again to delete',back:'Back',prog:(w,n,p)=>w+'/'+n+' levels cleared · '+p+' talent pts',home:'Main menu'},inTag:'DEFEND THE CORE',bossDown:'BOSS PURGED',resumeG:n=>'▶ Resume game (level '+n+')',ex:{res:'Resists',weak:'Weak to',noslow:'Immune to slow',armor:a=>'Armor '+a,newT:'New tower on this level',best:'Best towers on this level',strong:'Strong against:',weakV:'Weak against:',hint:'Hover or tap an icon for details',enemies:'Viruses on this level'},tabTal:'Talents',tabOpt:'Options',lvInfo:(p,w)=>(p>2?'Three entry points':p>1?'Two entry points':'One entry point')+' · '+w+' waves · boss on the last wave',
  talDesc:'Each level gives up to 3 stars: ★ win, ★★ keep half your lives, ★★★ lose no life. Spend stars on talents. Reset is free.',
  reset:'Reset',playLv:n=>'Play level '+n,lvl:n=>'Level '+n,
  note:'Prototype v0.6: 5-level campaign, progress saved in this browser. Graphics drawn in code, balance still provisional. Shortcuts: <kbd>1</kbd>–<kbd>7</kbd> pick a tower, <kbd>Space</kbd> start the wave, <kbd>Esc</kbd> cancel, <kbd>P</kbd> pause, <kbd>T</kbd> change the selected tower\'s targeting.',
@@ -681,7 +686,7 @@ fr:{
  sk:{lu_dmg:'Pulsation focalisée',lu_rate:'Cycle rapide',lu_rng:'Balayage large',sp_dmg:'Plasma chaud',sp_zone:"Rayon d'explosion",sp_cost:'Obus économiques',gi_slow:'Gel profond',gi_time:'Gel durable',gi_rng:'Champ froid',ro_psn:'Charge virale',ro_dur:'Persistance',ra_dmg:'Lentille',ra_rate:'Refroidissement',or_dmg:'Haute tension',or_chain:'Rebond',au_pow:'Gain',au_rng:'Champ large',g_gold:'Cache crypto',g_life:'Sauvegarde',g_loot:'Minage de données'},
  f:{dmg:v=>'+'+pc(v)+' % de dégâts',rate:v=>'+'+pc(v)+' % de cadence',range:v=>'+'+pc(v)+' % de portée',zone:v=>'+'+pc(v)+' % de zone',cost:v=>'-'+pc(v)+' % de coût',slow:v=>'+'+pc(v)+' % de ralentissement',slowT:v=>'+'+v.toFixed(1).replace('.',',')+' s de gel',psn:v=>'+'+pc(v)+' % de poison',psnT:v=>'+'+v.toFixed(1).replace('.',',')+' s de poison',chain:v=>'+'+v+' cible'+(v>1?'s':''),aura:v=>'+'+pc(v)+" % d'aura",gold:v=>'+'+v+' crédits au départ',lives:v=>'+'+v+' vies au départ',loot:v=>'+'+pc(v)+' % de crédits par virus'},
  grove:'Système',tagline:"Défendez le Noyau contre les virus, de la carte mère jusqu'à l'accès root.",gold:'crédits',lives:'vies',wave:'vague',
- launch:n=>'Lancer la vague '+n,inWave:'Vague en cours…',over:'Partie finie',talTitle:'Talents',tabMaps:'Tableaux',inGo:'▶ INITIALISER',inSkip:'Passer ⏭',rot:'Tournez votre téléphone pour jouer',rotB:'⛶ Plein écran',ti:{play:'Commencer une partie',opt:'Options',slots:'Choisir une sauvegarde',slot:n=>'Sauvegarde '+n,empty:'Emplacement vide',newG:'Nouvelle partie',cont:'Continuer',rename:'Renommer',del:'Supprimer',delArm:'Cliquez encore pour supprimer',back:'Retour',prog:(w,n,p)=>w+'/'+n+' tableaux réussis · '+p+' pts de talent',home:'Menu principal'},inTag:'DÉFENDEZ LE NOYAU',bossDown:'BOSS PURGÉ',resumeG:n=>'▶ Reprendre la partie (tableau '+n+')',ex:{res:'Résiste',weak:'Faible contre',noslow:'Insensible au ralenti',armor:a=>'Armure '+a,newT:'Nouvelle tour dans ce tableau',best:'Meilleures tours pour ce tableau',strong:'Forte contre :',weakV:'Faible contre :',hint:'Survolez ou touchez une icône pour les détails',enemies:'Virus de ce tableau'},tabTal:'Talents',tabOpt:'Options',lvInfo:(p,w)=>(p>2?"Trois points d'entrée":p>1?"Deux points d'entrée":"Un point d'entrée")+' · '+w+' vagues · boss à la dernière vague',
+ launch:n=>'Lancer la vague '+n,inWave:'Vague en cours…',over:'Partie finie',talTitle:'Talents',tabMaps:'Tableaux',inGo:'▶ INITIALISER',inSkip:'Passer ⏭',quit:'✕ Quitter le jeu',bye:'Merci d\'avoir joué à HardScape',byeS:'Le jeu est fermé. Votre progression est sauvegardée.',byeB:'↻ Relancer le jeu',rot:'Tournez votre téléphone pour jouer',rotB:'⛶ Plein écran',ti:{play:'Commencer une partie',opt:'Options',slots:'Choisir une sauvegarde',slot:n=>'Sauvegarde '+n,empty:'Emplacement vide',newG:'Nouvelle partie',cont:'Continuer',rename:'Renommer',del:'Supprimer',delArm:'Cliquez encore pour supprimer',back:'Retour',prog:(w,n,p)=>w+'/'+n+' tableaux réussis · '+p+' pts de talent',home:'Menu principal'},inTag:'DÉFENDEZ LE NOYAU',bossDown:'BOSS PURGÉ',resumeG:n=>'▶ Reprendre la partie (tableau '+n+')',ex:{res:'Résiste',weak:'Faible contre',noslow:'Insensible au ralenti',armor:a=>'Armure '+a,newT:'Nouvelle tour dans ce tableau',best:'Meilleures tours pour ce tableau',strong:'Forte contre :',weakV:'Faible contre :',hint:'Survolez ou touchez une icône pour les détails',enemies:'Virus de ce tableau'},tabTal:'Talents',tabOpt:'Options',lvInfo:(p,w)=>(p>2?"Trois points d'entrée":p>1?"Deux points d'entrée":"Un point d'entrée")+' · '+w+' vagues · boss à la dernière vague',
  talDesc:"Chaque tableau donne jusqu'à 3 étoiles : ★ victoire, ★★ la moitié des vies gardée, ★★★ aucune vie perdue. Dépensez-les en talents. Réinitialiser est gratuit.",
  reset:'Réinitialiser',playLv:n=>'Jouer le tableau '+n,lvl:n=>'Tableau '+n,
  note:'Prototype v0.6 : campagne de 5 tableaux, progression sauvegardée dans ce navigateur. Graphismes dessinés en code, équilibrage provisoire. Raccourcis : <kbd>1</kbd> à <kbd>7</kbd> choisir une tour, <kbd>Espace</kbd> lancer la vague, <kbd>Échap</kbd> annuler, <kbd>P</kbd> pause, <kbd>T</kbd> changer le ciblage de la tour choisie.',
@@ -1409,7 +1414,7 @@ let dTipT=0;function dTip(b,stay){const t=$('dTip');clearTimeout(dTipT);if(!b){t
   const z=t.currentCSSZoom||1,r=b.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=t.offsetWidth*z;t.style.left=Math.max(8,Math.min(vw-w-8,r.left+r.width/2-w/2))/z+'px';t.style.top=(r.bottom+8)/z+'px';
   if(stay)dTipT=setTimeout(()=>t.hidden=true,3500);}
 addEventListener('scroll',()=>dTip(null),true);
-function renderMenu(){const m=X.menu;$('mT').textContent=m.title;$('mResume').textContent=m.resume;$('mRestart').textContent=m.restart;$('mHub').textContent=m.hub;$('mTitle').textContent=X.ti.home;
+function renderMenu(){const m=X.menu;$('mT').textContent=m.title;$('mResume').textContent=m.resume;$('mQuit').textContent=X.quit;$('mRestart').textContent=m.restart;$('mHub').textContent=m.hub;$('mTitle').textContent=X.ti.home;
   $('mAudio').textContent=m.audio;$('lMaster').textContent=m.master;$('lSfx').textContent=m.sfx;$('lMus').textContent=m.mus;
   for(const[id,k]of[['Master','master'],['Sfx','sfx'],['Mus','mus']]){$('v'+id).value=SET[k];$('o'+id).textContent=SET[k];}
   $('mGfx').textContent=m.gfx;$('gfxNote').textContent=m.gfxNote;seg('gfxSeg',[['hi',m.hi],['lo',m.lo]],SET.gfx,v=>{SET.gfx=v;saveSet();applyGfx();});
@@ -1479,7 +1484,7 @@ function tiShow(m){if(tiMode==='opt'&&m!=='opt'){$('menu').querySelector('.mbox'
   tiMode=m;slEdit=-1;slDel=-1;$('tiMain').hidden=m!=='main';$('tiSlotsW').hidden=m!=='slots';$('tiOptW').hidden=m!=='opt';
   if(m==='opt'){$('tiOptHost').appendChild($('opts'));renderMenu();}renderTitle();}
 function showTitle(){$('menu').hidden=true;$('title').hidden=false;document.body.classList.add('onTitle');if(S&&S.started&&!S.over)S.paused=true;tiShow('main');}
-function renderTitle(){const t=X.ti;$('tiTag').textContent=X.inTag;$('tiPlay').textContent='▶ '+t.play;$('tiOpt').textContent='⚙ '+t.opt;$('tiSlotT').textContent=t.slots;$('tiBack1').textContent=$('tiBack2').textContent='← '+t.back;
+function renderTitle(){const t=X.ti;$('tiTag').textContent=X.inTag;$('tiPlay').textContent='▶ '+t.play;$('tiOpt').textContent='⚙ '+t.opt;$('tiQuit').textContent=X.quit;$('tiSlotT').textContent=t.slots;$('tiBack1').textContent=$('tiBack2').textContent='← '+t.back;
   if(tiMode!=='slots')return;
   $('slots').innerHTML=[0,1,2].map(i=>{const m=readSlot(i),w=m?Object.keys(m.win).filter(k=>m.win[k]).length:0,nm=(SL.names[i]||'').trim()||t.slot(i+1);
     return `<div class="slot${m&&i===SL.cur?' cur':''}"><div class="sHead">${slEdit===i?`<input id="slotIn" maxlength="24" value="${escH(nm)}" aria-label="${t.rename}">`:`<b>${escH(nm)}</b>`}<button class="sRen" data-ren="${i}" aria-label="${t.rename}" title="${t.rename}">${slEdit===i?'✓':'✎'}</button></div>
@@ -1501,6 +1506,12 @@ $('slots').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
     try{localStorage.removeItem(SLOTK(i));}catch(e){}SL.names[i]='';SL.t[i]=0;saveSL();if(i===SL.cur)M=blankM();slDel=-1;renderTitle();}};
 $('tiPlay').onclick=()=>tiShow('slots');$('tiOpt').onclick=()=>tiShow('opt');$('tiBack1').onclick=$('tiBack2').onclick=()=>tiShow('main');
 $('mTitle').onclick=showTitle;$('tHome').onclick=showTitle;
+function quitGame(){try{if(S&&S.started)S.paused=true;}catch(e){}try{if(AU.ctx)AU.ctx.suspend().catch(()=>{});}catch(e){}
+  try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch(e){}
+  try{$('menu').hidden=true;}catch(e){}
+  $('byeT').textContent=X.bye;$('byeS').textContent=X.byeS;$('byeB').textContent=X.byeB;$('bye').hidden=false;
+  try{window.close();}catch(e){}}
+$('tiQuit').onclick=$('mQuit').onclick=quitGame;$('byeB').onclick=()=>location.reload();
 showTitle();
 let last=performance.now();
 function loop(now){
