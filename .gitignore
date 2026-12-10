@@ -6,3 +6,4 @@ _old-stone-version/
 node_modules/
 test-results/
 playwright-report/
+catboost_info/
